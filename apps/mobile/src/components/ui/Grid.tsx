@@ -51,7 +51,8 @@ export function Grid<T>({
     isStickyHeader,
     emptyText,
     header,
-    topPaddingOffset = 0
+    topPaddingOffset = 0,
+    bottomPaddingOffset
   } = options ?? {}
 
   const { toolbarSpace } = useSpaces()
@@ -78,7 +79,7 @@ export function Grid<T>({
         {
           gap: spacings.colGap,
           paddingHorizontal: spacings.padding,
-          paddingBottom: LAYOUT['space-vertical'],
+          paddingBottom: bottomPaddingOffset,
           paddingTop: toolbarSpace + topPaddingOffset
         },
         contentContainerStyle
