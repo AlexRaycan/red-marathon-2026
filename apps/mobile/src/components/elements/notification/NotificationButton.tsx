@@ -1,4 +1,4 @@
-import { COLORS, RADIUS } from '@app/tokens'
+import { COLORS, RADIUS, SPACINGS } from '@app/tokens'
 import { Bell } from 'lucide-react-native'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -11,6 +11,8 @@ export function NotificationButton() {
 
   const { items, hasUnread } = useNotifications()
 
+  const textCount = items.length > 100 ? 99 : items.length
+
   return (
     <Button
       variant='transparent'
@@ -21,7 +23,7 @@ export function NotificationButton() {
     >
       {hasUnread && (
         <View style={[styles.container]}>
-          <Text style={[styles.count]}>{items.length}</Text>
+          <Text style={[styles.count]}>{textCount}</Text>
         </View>
       )}
     </Button>
@@ -38,9 +40,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: COLORS.status.success,
-    borderRadius: RADIUS.full
+    borderRadius: RADIUS.full,
+    padding: SPACINGS['0.5']
   },
   count: {
-    color: COLORS.text.primary
+    color: COLORS.text.primary,
+    fontSize: 10,
+    textAlign: 'center'
   }
 })
