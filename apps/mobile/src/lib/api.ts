@@ -2,7 +2,7 @@ import { configureApi } from '@app/api'
 import { authTokenSchema } from '@app/schemas'
 import * as SecureStore from 'expo-secure-store'
 
-import { clearTokens, getRefreshToken, saveTokens } from './token'
+import { clearTokens, getRefreshToken, saveTokens } from './tokens'
 
 configureApi({
   baseUrl: process.env.EXPO_PUBLIC_API_URL!,
