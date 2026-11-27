@@ -1,12 +1,9 @@
 import { useTitle } from '@app/api'
-import { useRatingStore } from '@app/store'
-import { router, useLocalSearchParams } from 'expo-router'
-import { Home } from 'lucide-react-native'
-import { useCallback } from 'react'
+import { useLocalSearchParams } from 'expo-router'
 import { StyleSheet } from 'react-native'
 import Animated from 'react-native-reanimated'
 
-import { FloatingButton, Screen } from '@/components/ui'
+import { Screen } from '@/components/ui'
 
 import { HeroBackdrop, Toolbar } from '@/components/elements'
 import { DetailsInfo, ShareButton } from '@/components/screens/details'
@@ -17,17 +14,11 @@ export default function ItemDetailScreen() {
   const { key } = useLocalSearchParams<{
     key: string
   }>()
-  const clearReviewInStore = useRatingStore(state => state.removeReviews)
 
   const { data, isPending } = useTitle(key)
 
   const { scrollY, heroHeight, heroStyle, scrollHandler } = useHeroParallax()
   const { tabbarSpace: bottomSpace } = useSpaces()
-
-  const handleGoHomeButton = useCallback(() => {
-    clearReviewInStore()
-    router.dismissTo('/')
-  }, [clearReviewInStore])
 
   if (isPending || !data || data?.status !== 200) return <Screen />
 
@@ -65,12 +56,6 @@ export default function ItemDetailScreen() {
           heroHeight={heroHeight}
         />
       </Animated.ScrollView>
-
-      {/* FIXME: temporary Home button - make a Tabbar */}
-      <FloatingButton
-        icon={Home}
-        onPress={handleGoHomeButton}
-      />
     </Screen>
   )
 }
