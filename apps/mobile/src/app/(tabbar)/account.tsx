@@ -106,6 +106,7 @@ export default function Account() {
                     style={menuStyles.glass}
                   >
                     {ACCOUNT_MENU.map((item, index) => {
+                      // TODO: add checking subscription from the backend
                       // const isSub = item.value === 'subscription'
 
                       return (

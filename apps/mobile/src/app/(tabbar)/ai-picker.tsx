@@ -32,7 +32,7 @@ export default function AiPicker() {
   const [duration, setDuration] = useState<PickerDtoDuration | null>(null)
 
   const pushProtected = useProtectedPush()
-  const { toolbarSpace } = useSpaces()
+  const { statusbarSpace } = useSpaces()
 
   const { mutate, data, isPending, error } = useAiPickTitle()
 
@@ -60,7 +60,7 @@ export default function AiPicker() {
     <Screen>
       <ScrollView
         contentInsetAdjustmentBehavior='never'
-        contentContainerStyle={[{ paddingTop: toolbarSpace }]}
+        contentContainerStyle={[{ paddingTop: statusbarSpace }]}
       >
         <ViewLayout.Root style={styles.content}>
           <View style={styles.header}>

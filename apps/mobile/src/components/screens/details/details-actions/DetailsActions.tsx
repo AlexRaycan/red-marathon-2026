@@ -85,6 +85,7 @@ export function DetailsActions({
             <Text style={styles.progress}>Progress: {progress}</Text>
           )}
 
+          {/* TODO: check if title has already added to collection(-s) */}
           <View style={[styles.actionButtonGroup]}>
             <CollectionAddToButton
               titleKey={title.key}

@@ -80,6 +80,8 @@ export function Button({
   onPress,
   ...rest
 }: Props) {
+  // TODO: do refactor
+
   const isIconOnly =
     onlyIcon ?? (!children && (!label || label.trim().length === 0) && !!Icon)
 
