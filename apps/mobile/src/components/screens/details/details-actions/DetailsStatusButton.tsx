@@ -37,6 +37,7 @@ export function DetailsStatusButton({
   const {
     isAuthenticated,
     action,
+    libraryStatusButtonLabel,
     isCompletedStatus,
     status,
     setStatus,
@@ -46,11 +47,6 @@ export function DetailsStatusButton({
   const pushProtected = useProtectedPush()
 
   const userRating = useRatingStore(state => state.userReviews?.[title.key])
-
-  const reviewButtonLabel = `${userRating?.text ? 'Edit' : 'Write'} a Review`
-  const libraryStatusButtonLabel = isCompletedStatus
-    ? reviewButtonLabel
-    : action.label
 
   const baseIcon = status ? Check : (Icon ?? LIBRARY_ACTION_ICONS.PLANNED)
   const statusIcon = isCompletedStatus

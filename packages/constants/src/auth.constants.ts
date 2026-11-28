@@ -3,6 +3,7 @@ export const AUTH_CONTENT = {
     title: 'Welcome Back!',
     submit: 'Log in',
     pending: 'Logging in...',
+    failed: 'Login failed',
     footerText: `Don't have an account?`,
     footerAction: 'Sign up',
     footerHref: '/register'
@@ -11,6 +12,7 @@ export const AUTH_CONTENT = {
     title: 'Create Account',
     submit: 'Sign up',
     pending: 'Signing up...',
+    failed: 'Registration failed',
     footerText: `Already have an account?`,
     footerAction: 'Log in',
     footerHref: '/login'

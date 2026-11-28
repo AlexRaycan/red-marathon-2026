@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@app/tokens/src/theme.css';
+
+.button {
+  @apply flex flex-col justify-center items-center font-medium gap-1 px-3 py-2 rounded-md hover:opacity-70 duration-150;
+}
+
+.button.primary {
+  @apply bg-primary disabled:bg-secondary disabled:text-fg-dim;
+}
+
+.button.transparent {
+  @apply text-primary disabled:text-secondary bg-transparent;
+}
+
+.button.primary.accent {
+  @apply bg-accent text-fg disabled:bg-accent/40 disabled:text-fg/40;
+}
+
+.button.transparent.accent {
+  @apply text-accent bg-transparent disabled:text-accent/40;
+}
+
+.button.secondary {
+  @apply bg-secondary text-fg disabled:bg-secondary/40 disabled:text-fg/40;
+}
+
+.button.icon.left {
+  @apply pl-2 pr-3;
+}
+
+.button.icon.right {
+  @apply pl-3 pr-2;
+}
+
+.button.icon.only {
+  @apply p-2 aspect-square;
+}
+
+.button__icon {
+  @apply h-4 aspect-square;
+}
+
+.button:disabled {
+  @apply cursor-none;
+  pointer-events: none;
+}

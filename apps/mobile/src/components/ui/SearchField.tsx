@@ -1,6 +1,5 @@
 import { COLORS } from '@app/tokens'
 import { Search } from 'lucide-react-native'
-import { StyleSheet } from 'react-native'
 
 import { Input } from './Input'
 
@@ -36,5 +35,3 @@ export function SearchField({
     />
   )
 }
-
-const styles = StyleSheet.create({})

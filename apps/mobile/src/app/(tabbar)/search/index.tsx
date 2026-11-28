@@ -1,9 +1,6 @@
-import { useSearchTitles } from '@app/api'
-import { EMPTY_TEXT, MIN_QUERY_LENGTH, PLACEHOLDER_TEXT } from '@app/constants'
-import { useDebouncedValue } from '@app/hooks'
-import { useSearchFilterStore } from '@app/store'
+import { PLACEHOLDER_TEXT } from '@app/constants'
+import { useSearchTitle } from '@app/hooks'
 import { FONT_SIZE, SPACINGS } from '@app/tokens'
-import type { TTitleType } from '@app/types'
 import { Stack } from 'expo-router'
 import { useState } from 'react'
 import { StyleSheet } from 'react-native'
@@ -18,38 +15,11 @@ import { useScrollAnimation } from '@/hooks'
 // FIXME: fix android version
 export default function Search() {
   const [query, setQuery] = useState('')
-  const [type, setType] = useState<TTitleType | null>()
 
-  const filters = useSearchFilterStore()
-
-  const debouncedQuery = useDebouncedValue(query.trim())
-  const { genres, yearFrom, yearTo } = useDebouncedValue(filters) // Debounce filters to avoid excessive API calls
+  const { results, setType, isFetching, emptyText, type } =
+    useSearchTitle(query)
 
   const { scrollY, scrollHandler } = useScrollAnimation()
-
-  const isQueryValid = debouncedQuery.length >= MIN_QUERY_LENGTH
-
-  const { data, isFetching } = useSearchTitles(
-    {
-      q: debouncedQuery,
-      type: type ? [type] : undefined,
-      genre: genres.length ? genres : undefined,
-      yearFrom: yearFrom ?? undefined,
-      yearTo: yearTo ?? undefined
-    },
-    {
-      query: { enabled: isQueryValid }
-    }
-  )
-
-  const results = isQueryValid && data?.status === 200 ? data.data : []
-
-  const texts = EMPTY_TEXT.search
-  const emptyText = !isQueryValid
-    ? texts.default
-    : isFetching
-      ? texts.process
-      : texts.empty
 
   return (
     <Screen>

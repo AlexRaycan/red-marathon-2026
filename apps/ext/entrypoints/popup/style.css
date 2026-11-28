@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import '@app/tokens/src/theme.css';
+
+* {
+  @apply transition-all duration-150;
+}
+
+body {
+  @apply m-0 w-80 bg-surface-base font-sans text-sm text-fg antialiased;
+}
+
+button {
+  @apply cursor-pointer;
+}
