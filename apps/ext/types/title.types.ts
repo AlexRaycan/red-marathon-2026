@@ -4,5 +4,6 @@ export interface ISource {
   label: string
   color: string
   types: TitleListItemResponseType[]
-  originalTitleSelector?: string
+  titleSelector?: string
+  yearSelector?: string
 }
