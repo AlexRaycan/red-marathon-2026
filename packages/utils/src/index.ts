@@ -1,4 +1,5 @@
 export * from './add-icon-to-options'
+export * from './cn'
 export * from './convert-mins-to-hrs'
 export * from './first-letter-upper-case'
 export * from './format-duration'

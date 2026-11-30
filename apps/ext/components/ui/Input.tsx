@@ -1,6 +1,5 @@
+import { cn } from '@app/utils'
 import type { ComponentProps } from 'react'
-
-import { cn } from '@/utils'
 
 import { Paragraph } from './Paragraph'
 

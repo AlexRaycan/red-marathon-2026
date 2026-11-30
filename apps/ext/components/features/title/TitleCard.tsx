@@ -1,6 +1,7 @@
 import { type ExternalTitleResponse, SetLibraryStatusDtoStatus } from '@app/api'
 import { ADD_TO_LIBRARY_ACTION, TYPE_LABELS } from '@app/constants'
 import { useLibraryStatus } from '@app/hooks'
+import { cn } from '@app/utils'
 
 import { Button } from '@/components/ui'
 

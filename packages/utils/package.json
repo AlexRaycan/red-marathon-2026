@@ -7,6 +7,8 @@
     "@app/api": "workspace:^",
     "@app/constants": "workspace:^",
     "@app/tokens": "workspace:^",
-    "@app/types": "workspace:^"
+    "@app/types": "workspace:^",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.2"
   }
 }

@@ -1,7 +1,6 @@
+import { cn } from '@app/utils'
 import type { LucideIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
-
-import { cn } from '@/utils'
 
 import cls from './Button.module.css'
 

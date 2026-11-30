@@ -54,3 +54,4 @@ minimumReleaseAgeExclude:
   - expo-image@58.0.18
   - expo-system-ui@58.0.7
   - expo-web-browser@58.1.0
+  - tailwind-merge@3.7.2
