@@ -1,6 +1,8 @@
 import { trendingTitles } from '@app/api'
 import { cacheLife } from 'next/cache'
 
+import './api'
+
 export const fetchTrending = async () => {
   'use cache'
   cacheLife('hours')

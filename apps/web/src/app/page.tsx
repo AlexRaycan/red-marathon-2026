@@ -2,7 +2,8 @@ import { cn } from '@app/utils'
 
 import { Header } from '@/features/header'
 
-import { fetchTrending } from './lib'
+import { fetchTrending } from '@/lib'
+
 import { Features, Hero } from '@/pages/landing'
 
 export default async function Home() {
