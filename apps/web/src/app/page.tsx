@@ -11,8 +11,8 @@ export default async function Home() {
   return (
     <main
       className={cn(
-        'flex flex-col gap-6 overflow-hidden',
-        'mx-auto h-dvh w-full',
+        'flex flex-col gap-6',
+        'mx-auto h-full w-full',
         'px-10 pb-10'
       )}
     >

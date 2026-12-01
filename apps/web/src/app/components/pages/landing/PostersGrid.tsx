@@ -11,8 +11,8 @@ export function PostersGrid({ items }: PostersGridProps) {
     <div
       className={cn(
         'grid grid-cols-2 gap-4 sm:grid-cols-3',
-        'sm:[&>*:nth-child(3n+2)]:translate-y-8',
-        'sm:[&>*:nth-child(3n+3)]:-translate-y-4',
+        'lg:[&>*:nth-child(3n+2)]:translate-y-8',
+        'lg:[&>*:nth-child(3n+3)]:-translate-y-4',
         'mt-4 mb-8'
       )}
     >
@@ -39,12 +39,12 @@ export function PostersGrid({ items }: PostersGridProps) {
               className={cn(
                 'absolute inset-x-0 bottom-0',
                 'p-3 pt-10',
-                'bg-linear-to-b from-surface-base to-transparent'
+                'bg-linear-to-t from-surface-base to-transparent'
               )}
             >
               <p className='truncate text-sm font-semibold'>{item.name}</p>
 
-              {item.rating !== null && (
+              {item.rating !== null && item.rating !== 0 && (
                 <p className='text-xs text-fg-muted'>
                   {item.rating.toFixed(1)}
                 </p>

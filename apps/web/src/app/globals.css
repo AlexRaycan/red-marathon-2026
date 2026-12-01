@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import '@app/tokens/src/theme.css';
 
+* {
+  @apply transition-all;
+}
+
 body {
   @apply bg-surface-base font-sans text-fg;
 }

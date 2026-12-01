@@ -25,7 +25,11 @@ export function Header() {
         <a
           href={APP_STORE_URL}
           target='_blank'
-          className={cn('rounded-md bg-accent px-5 py-2.5 font-medium')}
+          className={cn(
+            'rounded-md px-5 py-2.5',
+            'bg-accent font-medium',
+            'hover:bg-accent/80'
+          )}
         >
           Get Started
         </a>

@@ -82,14 +82,16 @@ export function Hero({ items }: HeroProps) {
               key={label}
               className={cn(
                 'flex flex-col items-center gap-2',
-                'text-sm text-fg-muted'
+                'text-sm text-fg-muted',
+                'hover:text-accent'
               )}
             >
               <div
                 className={cn(
                   'flex items-center justify-center',
                   'size-14 rounded-lg',
-                  'border border-border bg-card text-accent'
+                  'border border-border bg-accent/15 text-accent',
+                  'hover:bg-accent/25 hover:border-accent'
                 )}
               >
                 <Icon className='size-6' />
@@ -103,7 +105,11 @@ export function Hero({ items }: HeroProps) {
         <div className='flex flex-wrap gap-3'>
           <a
             href={APP_STORE_URL}
-            className='rounded-lg bg-accent px8 py3.5 font-medium'
+            className={cn(
+              'rounded-lg px-8 py-3.5',
+              'bg-accent font-medium',
+              'hover:bg-accent/80'
+            )}
           >
             Get the App
           </a>
@@ -111,9 +117,10 @@ export function Hero({ items }: HeroProps) {
             href='/explore'
             className={cn(
               'flex items-center gap-2',
-              'px-6 py-3.5',
+              'rounded-lg px-8 py-3.5',
               'border border-border',
-              'font-medium text-fg-muted hover:text-fg'
+              'font-medium text-fg-muted ',
+              'hover:bg-border/40 hover:text-fg'
             )}
           >
             <Play className='size-4' />
