@@ -19,7 +19,10 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/features/*": ["./src/app/components/features/*"],
+      "@/pages/*": ["./src/app/components/pages/*"],
+      "@/ui/*": ["./src/app/components/ui/*"]
     }
   },
   "include": [
