@@ -2,9 +2,12 @@ import { cn } from '@app/utils'
 
 import { Header } from '@/features/header'
 
-import { Features } from '@/pages/landing'
+import { fetchTrending } from './lib'
+import { Features, Hero } from '@/pages/landing'
 
-export default function Home() {
+export default async function Home() {
+  const items = await fetchTrending().catch(() => [])
+
   return (
     <main
       className={cn(
@@ -14,9 +17,7 @@ export default function Home() {
       )}
     >
       <Header />
-
-      <div className={cn('flex min-h-0 flex-1 items-center')}></div>
-
+      <Hero items={items} />
       <Features />
     </main>
   )
