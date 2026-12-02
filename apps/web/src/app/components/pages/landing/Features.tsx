@@ -10,7 +10,7 @@ interface IFeature {
 const MAIN_FEATURE: IFeature = {
   icon: Sparkles,
   title: 'AI recommendations',
-  text: 'Smart picks that understand your taste. Private or Public'
+  text: 'Smart picks that understand your taste.'
 }
 
 const SECONDARY_FEATURES: IFeature[] = [
@@ -31,29 +31,31 @@ export function Features() {
     <section
       id='features'
       className={cn(
-        'flex flex-col gap-6',
+        'flex flex-col gap-6 relative',
         'lg:flex-row lg:items-center lg:justify-between',
         'rounded-lg p-6',
-        'border border-border bg-card/40'
+        'border border-border/40',
+        'bg-secondary/40 backdrop-blur',
+        'lg:flex-row lg:items-center lg:justify-between'
       )}
     >
       <div className={cn('flex items-center gap-5')}>
         <div
           className={cn(
             'flex items-center justify-center',
-            'size-16 shrink-0 rounded-full',
-            'bg-accent/20 text-accent'
+            'size-11 shrink-0 rounded-full',
+            'bg-secondary text-fg'
           )}
         >
-          <MAIN_FEATURE.icon className='size-8' />
+          <MAIN_FEATURE.icon className='size-5' />
         </div>
 
         <div
           key={MAIN_FEATURE.title}
           className={cn('flex flex-col max-w-md gap-1')}
         >
-          <h2 className={cn('text-xl font-semibold')}>{MAIN_FEATURE.title}</h2>
-          <p className={cn('text-fg-muted')}>{MAIN_FEATURE.text}</p>
+          <h2 className={cn('text-lg font-semibold')}>{MAIN_FEATURE.title}</h2>
+          <p className={cn('text-sm text-fg-muted')}>{MAIN_FEATURE.text}</p>
         </div>
       </div>
 
@@ -66,11 +68,11 @@ export function Features() {
             <div
               className={cn(
                 'flex items-center justify-center',
-                'size-10 shrink-0 rounded-full',
-                'bg-card text-fg-muted'
+                'size-9 shrink-0 rounded-full',
+                'bg-secondary text-fg'
               )}
             >
-              <Icon className='size-5' />
+              <Icon className='size-4' />
             </div>
 
             <div>

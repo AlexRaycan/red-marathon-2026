@@ -3,12 +3,13 @@ import { cn } from '@app/utils'
 import Link from 'next/link'
 
 import { APP_STORE_URL } from '@/app.constants'
+import { Button } from '@/app/components/ui/button/Button'
 
 const NAV_ITEMS = ['Features', 'Explore', 'Community']
 
 export function Header() {
   return (
-    <header className={cn('flex items-center justify-between py-6')}>
+    <header className={cn('flex items-center justify-between py-6 relative')}>
       <span className={cn('text-xl font-semibold')}>{PROJECT_NAME}</span>
 
       <nav className={cn('flex items-center gap-8 text-sm')}>
@@ -22,17 +23,13 @@ export function Header() {
           </Link>
         ))}
 
-        <a
+        <Button
           href={APP_STORE_URL}
+          external
           target='_blank'
-          className={cn(
-            'rounded-md px-5 py-2.5',
-            'bg-accent font-medium',
-            'hover:bg-accent/80'
-          )}
         >
           Get Started
-        </a>
+        </Button>
       </nav>
     </header>
   )

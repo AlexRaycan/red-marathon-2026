@@ -20,9 +20,10 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
+      "@/ui": ["./src/app/components/ui/index.ts"],
+      "@/ui/*": ["./src/app/components/ui/*"],
       "@/features/*": ["./src/app/components/features/*"],
-      "@/pages/*": ["./src/app/components/pages/*"],
-      "@/ui/*": ["./src/app/components/ui/*"]
+      "@/pages/*": ["./src/app/components/pages/*"]
     }
   },
   "include": [

@@ -10,10 +10,10 @@ export function PostersGrid({ items }: PostersGridProps) {
   return (
     <div
       className={cn(
-        'grid grid-cols-2 gap-4 sm:grid-cols-3',
-        'lg:[&>*:nth-child(3n+2)]:translate-y-8',
-        'lg:[&>*:nth-child(3n+3)]:-translate-y-4',
-        'mt-4 mb-8'
+        'hidden w-120 shrink-0 grid-cols-3 gap-x-4 gap-y-5 lg:grid',
+        '[&>*:nth-child(3n+2)]:translate-y-8',
+        '[&>*:nth-child(3n+3)]:translate-y-2',
+        'mb-8'
       )}
     >
       {items.map(item => {
@@ -31,11 +31,19 @@ export function PostersGrid({ items }: PostersGridProps) {
               loading='eager'
               fill
               unoptimized
-              sizes='(min-width: 640px) 200px, 45vw'
+              sizes='160px'
               className='object-cover'
             />
 
             <div
+              className={cn(
+                'absolute inset-x-0 bottom-0',
+                'p-3 pt-10',
+                'bg-linear-to-t from-surface-base to-transparent'
+              )}
+            />
+
+            {/* <div
               className={cn(
                 'absolute inset-x-0 bottom-0',
                 'p-3 pt-10',
@@ -49,7 +57,7 @@ export function PostersGrid({ items }: PostersGridProps) {
                   {item.rating.toFixed(1)}
                 </p>
               )}
-            </div>
+            </div> */}
           </article>
         )
       })}

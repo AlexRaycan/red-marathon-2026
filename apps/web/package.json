@@ -17,6 +17,7 @@
     "@app/tokens": "workspace:^",
     "@app/types": "workspace:^",
     "@app/utils": "workspace:^",
+    "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.1",
