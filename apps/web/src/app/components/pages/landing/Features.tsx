@@ -35,7 +35,7 @@ export function Features() {
         'lg:flex-row lg:items-center lg:justify-between',
         'rounded-lg p-6',
         'border border-border/40',
-        'bg-secondary/40 backdrop-blur',
+        'bg-card/40 backdrop-blur',
         'lg:flex-row lg:items-center lg:justify-between'
       )}
     >
